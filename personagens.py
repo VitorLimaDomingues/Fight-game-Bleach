@@ -3,7 +3,7 @@ from interface import informacaoDosPersonagens
 import os
 
 # Função para criação dos personagens
-def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, golpes):
+def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, golpes, transformacoes):
     personagem = {
         "nome": nome,
         "vidaAtual": vidaAtual,
@@ -11,7 +11,8 @@ def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, go
         "ataque": ataque,
         "defesa": defesa,
         "velocidade": velocidade,
-        "golpes": golpes
+        "golpes": golpes,
+        "transformacoes": transformacoes
     }
 
     return personagem
@@ -21,15 +22,25 @@ ichigoHabilidades = [
     {"nome": "Estocada", "dano": 12},
     {"nome": "Getsuga Tenshou", "dano": 25, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
 ]
+
+ichigoTransformacoes = [
+    {"tipo": "Shikai", "ativo": True},
+    {"tipo": "Bankai", "ativo": False ,"ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12}
+]
     
 ulquiorraHabilidades = [
     {"nome": "Estocada", "dano": 10},
     {"nome": "Cero", "dano": 20, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
 ]
 
+ulquiorraTransformacoes = [
+    {"tipo": "Base", "ativo": True},
+    {"tipo": "Resurrección", "ativo": False, "ataqueBonus": 5, "defesaBonus": 5, "velocidadeBonus": 5}
+]
+
 # Criando os personagens através da função criarPersonagem
-ichigo = criarPersonagem("Ichigo Kurosaki", 100, 100, 5, 8, 12, ichigoHabilidades)
-ulquiorra = criarPersonagem("Ulquiorra Ciffer", 100, 100 , 7, 10, 15, ulquiorraHabilidades)
+ichigo = criarPersonagem("Ichigo Kurosaki", 100, 100, 5, 8, 12, ichigoHabilidades, ichigoTransformacoes)
+ulquiorra = criarPersonagem("Ulquiorra Ciffer", 100, 100 , 7, 10, 15, ulquiorraHabilidades, ulquiorraTransformacoes)
 
 # Função para escolha de personagem
 def escolherPersonagem(personagens):

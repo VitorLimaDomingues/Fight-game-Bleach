@@ -142,6 +142,24 @@ def determinarPrimeiro(jogador, adversario):
 
 ########################
 
+# Função para transformações
+def transformacao(personagem, transformacao):
+    if transformacao["ativo"]:
+        return False
+
+    for forma in personagem["transformacoes"]:
+        if forma["ativo"] is True:
+            forma["ativo"] = False
+
+    transformacao["ativo"] = True
+
+    personagem["ataque"] += transformacao["ataqueBonus"]
+    personagem["defesa"] += transformacao["defesaBonus"]
+    personagem["velocidade"] += transformacao["velocidadeBonus"]
+
+
+########################
+
 # Função para iniciar a luta
 def lutar(jogador, adversario):
     # Limpar o terminal depois da escolha de personagens
