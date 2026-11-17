@@ -17,6 +17,8 @@ def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, go
 
     return personagem
 
+########################
+
 # Golpes e Transformações
 ichigoHabilidades = [
     {"nome": "Estocada", "dano": 12},
@@ -37,6 +39,8 @@ ulquiorraTransformacoes = [
     {"tipo": "Base", "ativo": True},
     {"tipo": "Resurrección", "ativo": False, "ataqueBonus": 5, "defesaBonus": 5, "velocidadeBonus": 5}
 ]
+
+########################
 
 # Criando os personagens através da função criarPersonagem
 ichigo = criarPersonagem("Ichigo Kurosaki", 100, 100, 5, 8, 12, ichigoHabilidades, ichigoTransformacoes)

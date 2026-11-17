@@ -38,26 +38,26 @@ def informacaoDaVidaDosPersonagens(personagem):
     else:
         cor = VERMELHO
 
-    print(cor + barra + RESET)
+    print(cor + barra + RESET + f" HP: {personagem["vidaAtual"]}")
 
 ########################
 
 # Função para exibir o HP dos personagens
 def exibirLifePoints(jogador, adversario):
-    print(f"{jogador["nome"]} | HP: {jogador["vidaAtual"]}")
+    print(f"{jogador["nome"]} | {exibirFormaAtual(jogador)}")
     informacaoDaVidaDosPersonagens(jogador)
     print("\n")
-    print(f"{adversario["nome"]} | HP: {adversario["vidaAtual"]}")
+    print(f"{adversario["nome"]} | {exibirFormaAtual(adversario)}")
     informacaoDaVidaDosPersonagens(adversario)
     print("\n")
 
 ########################
 
-# Função para exibir apenas o lifepoint de UM personagem
-def exibirLifePointsUm(personagem):
-    print(f"{personagem["nome"]} | HP: {personagem["vidaAtual"]}")
-    informacaoDaVidaDosPersonagens(personagem)
-    print("\n")
+# Função para exibir a forma atual que o personagem está
+def exibirFormaAtual(personagem):
+    for forma in personagem["transformacoes"]:
+        if forma["ativo"] is True:
+            return f"Forma: {forma["tipo"]}"
 
 ########################
 

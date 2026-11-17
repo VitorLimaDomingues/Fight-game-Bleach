@@ -1,6 +1,6 @@
 # Import das funções
 from ia import escolherGolpeIA
-from interface import exibirLifePoints, exibicaoRodadas, exibirVitoria, exibirHabilidades, exibirLifePointsUm
+from interface import exibirLifePoints, exibicaoRodadas, exibirVitoria, exibirHabilidades
 
 # Import de bibliotecas
 import os
@@ -156,6 +156,8 @@ def transformacao(personagem, transformacao):
     personagem["ataque"] += transformacao["ataqueBonus"]
     personagem["defesa"] += transformacao["defesaBonus"]
     personagem["velocidade"] += transformacao["velocidadeBonus"]
+
+    return True
 
 
 ########################
