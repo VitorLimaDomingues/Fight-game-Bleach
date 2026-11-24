@@ -3,7 +3,7 @@ from interface import informacaoDosPersonagens
 import os
 
 # Função para criação dos personagens
-def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, golpes, transformacoes):
+def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, golpes, transformacao):
     personagem = {
         "nome": nome,
         "vidaAtual": vidaAtual,
@@ -12,7 +12,7 @@ def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, go
         "defesa": defesa,
         "velocidade": velocidade,
         "golpes": golpes,
-        "transformacoes": transformacoes
+        "transformacoes": transformacao
     }
 
     return personagem

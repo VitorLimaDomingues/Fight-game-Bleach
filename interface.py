@@ -102,3 +102,28 @@ def exibirHabilidades(jogador):
     print("-" * largura)
 
 ########################
+
+# Função para exibir as transformações
+def exibirTransformacao(personagem):
+    largura = 30
+
+    print("TRANSFORMAÇÕES")
+    print("-" * largura)
+    for indice, transformacao in enumerate(personagem["transformacoes"], start=1):
+        if transformacao["ativo"]:
+            print(f"{indice} - {transformacao["tipo"]} (ATIVO)")
+        else:
+            print(f"{indice} - {transformacao["tipo"]}")
+
+    print("-" * largura)
+
+########################
+
+# Função para exibir as opções do jogador
+def exibirOpcoes():
+    print("ESCOLHA UMA OPÇÃO")
+
+    print("1. Habilidades")
+    print("2. Transformações")
+
+########################
