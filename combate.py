@@ -50,67 +50,80 @@ def executarTurnoJogador(jogador, adversario):
     # Mostra as opções para o jogador
     exibirOpcoes()
 
-    # Escolhe a ação
-    escolherOpcao = int(input("Escolha uma opção: "))
+    while True:
+        # Escolhe a ação
+        escolherOpcao = int(input("Escolha uma opção: "))
 
-    # Se a escolha for igual a 1, mostra as habilidades do personagem
-    if escolherOpcao == 1:
-        exibirHabilidades(jogador)
+        print("\n") # pula linha
 
-        # escolha de habilidades do usuário
-        escolhaGolpe = int(input("Escolha o golpe que deseja utilizar: "))
+        # Se a escolha for igual a 1, mostra as habilidades do personagem
+    
+        if escolherOpcao == 1:
+            exibirHabilidades(jogador)
 
-        # Estrutura de condição para verificar se o golpe escolhido é válido
-        if 1 <= escolhaGolpe <= len(jogador["golpes"]):
-            golpeEscolhido = jogador["golpes"][escolhaGolpe - 1]
+            # escolha de habilidades do usuário
+            escolhaGolpe = int(input("Escolha o golpe que deseja utilizar: "))
 
-            if not verificarCargas(golpeEscolhido):
-                print("Essa habilidade está sem cargas!")
-                return False
+            # Estrutura de condição para verificar se o golpe escolhido é válido
+            if 1 <= escolhaGolpe <= len(jogador["golpes"]):
+                golpeEscolhido = jogador["golpes"][escolhaGolpe - 1]
 
-            if "cargas" in golpeEscolhido:
-                golpeEscolhido["cargas"] -= 1
+                if not verificarCargas(golpeEscolhido):
+                    print("Essa habilidade está sem cargas!")
+                    return False
 
-            atualizarRecarga(jogador, golpeEscolhido)
+                if "cargas" in golpeEscolhido:
+                    golpeEscolhido["cargas"] -= 1
 
-            # Calcula o dano do player
-            danoEfetivo = calcularDano(jogador, adversario, golpeEscolhido)
-            adversario["vidaAtual"] = max(0, adversario["vidaAtual"] - danoEfetivo)
+                atualizarRecarga(jogador, golpeEscolhido)
 
-            print(f"{jogador["nome"]} utilizou: {golpeEscolhido["nome"]}\n")
+                # Calcula o dano do player
+                danoEfetivo = calcularDano(jogador, adversario, golpeEscolhido)
+                adversario["vidaAtual"] = max(0, adversario["vidaAtual"] - danoEfetivo)
 
-    # Se a escolha for igual a 2, mostra as transformações do personagem
-    elif escolherOpcao == 2:
-        exibirTransformacao(jogador)
+                print(f"{jogador["nome"]} utilizou: {golpeEscolhido["nome"]}\n")
 
-        # Escolha da transformação
-        escolherTransformacao = int(input("Escolha a transformação que deseja utilizar: "))
+            elif escolhaGolpe == 0:
+                exibirOpcoes()
+                continue
 
-        # Estrutura de condição para verificar se a transformação é valida.
-        if 1 <= escolherTransformacao <= len(jogador["transformacoes"]):
-            transformacaoEscolhida = jogador["transformacoes"][escolherTransformacao - 1]
 
-            if transformacao(jogador, transformacaoEscolhida) is False:
-                print("Está transformação já está ativa!")
-                return False
-        
+        # Se a escolha for igual a 2, mostra as transformações do personagem
+        elif escolherOpcao == 2:
+            exibirTransformacao(jogador)
 
-        time.sleep(1)
-        # Condição pra verificar se o usuário já venceu
-        if adversario["vidaAtual"] <= 0:
-            # Exibe as informações relacionadas a vida de cada um
-            exibirLifePoints(jogador, adversario)
+            # Escolha da transformação
+            escolherTransformacao = int(input("Escolha a transformação que deseja utilizar: "))
 
-            # Mostra na tela que o player venceu
-            exibirVitoria(jogador)
+            # Estrutura de condição para verificar se a transformação é valida.
+            if 1 <= escolherTransformacao <= len(jogador["transformacoes"]):
+                transformacaoEscolhida = jogador["transformacoes"][escolherTransformacao - 1]
+
+                if transformacao(jogador, transformacaoEscolhida) is False:
+                    print("Está transformação já está ativa!")
+                    return False
+
+            elif escolherTransformacao == 0:
+                exibirOpcoes()
+                continue
             
+
             time.sleep(1)
+            # Condição pra verificar se o usuário já venceu
+            if adversario["vidaAtual"] <= 0:
+                # Exibe as informações relacionadas a vida de cada um
+                exibirLifePoints(jogador, adversario)
 
-    else:
-        print("Golpe inexistente!")
-        return False
+                # Mostra na tela que o player venceu
+                exibirVitoria(jogador)
+                
+                time.sleep(1)
 
-    return True
+        else:
+            print("Golpe inexistente!")
+            return False
+
+        return True
 
 ########################
 

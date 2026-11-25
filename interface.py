@@ -101,6 +101,8 @@ def exibirHabilidades(jogador):
     
     print("-" * largura)
 
+    print("Pressione 0 para voltar para o menu de opções")
+
 ########################
 
 # Função para exibir as transformações
@@ -117,13 +119,17 @@ def exibirTransformacao(personagem):
 
     print("-" * largura)
 
+    print("Pressione 0 para voltar para o menu de opções")
+
 ########################
 
 # Função para exibir as opções do jogador
 def exibirOpcoes():
-    print("ESCOLHA UMA OPÇÃO")
+    largura = 30
 
+    print("-" * largura)
     print("1. Habilidades")
     print("2. Transformações")
+    print("-" * largura)
 
 ########################
