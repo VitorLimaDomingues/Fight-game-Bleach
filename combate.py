@@ -1,5 +1,5 @@
 # Import das funções
-from ia import escolherGolpeIA
+from ia import escolherGolpeIA, escolherTransformacaoIA
 from interface import exibirLifePoints, exibicaoRodadas, exibirVitoria, exibirHabilidades, exibirOpcoes, exibirTransformacao
 
 # Import de bibliotecas
@@ -101,7 +101,8 @@ def executarTurnoJogador(jogador, adversario):
 
                 if transformacao(jogador, transformacaoEscolhida) is False:
                     print("Está transformação já está ativa!")
-                    return False
+                    exibirOpcoes()
+                    continue
 
             elif escolherTransformacao == 0:
                 exibirOpcoes()
@@ -136,6 +137,12 @@ def executarTurnoIA(adversario, jogador):
 
     # escolha de habilidades da IA
     if adversario["vidaAtual"] > 0:
+        transformacaoEscolhida = escolherTransformacaoIA(adversario)
+
+        if transformacaoEscolhida is not None:
+            transformacao(adversario, transformacaoEscolhida)
+            return
+
         # Permite a IA escolher um golpe
         golpeEscolhidoIA = escolherGolpeIA(adversario, jogador, calcularDano, verificarCargas)
 

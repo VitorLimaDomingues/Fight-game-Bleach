@@ -21,3 +21,10 @@ def escolherGolpeIA(adversario, jogador, calcularDano, verificarCargas):
         return random.choice(golpesDisponiveis)
 
     return None
+
+def escolherTransformacaoIA(adversario):
+    # Verifica se a vida atual da IA é menor ou igual a 70 da vida máxima.
+    if adversario["vidaAtual"] <= adversario["vidaMaxima"] * 0.7:
+        for transformacao in adversario["transformacoes"]:
+            if adversario["transformacoes"][0]["ativo"]:
+                return adversario["transformacoes"][1]
