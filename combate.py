@@ -103,10 +103,23 @@ def executarTurnoJogador(jogador, adversario):
             if 1 <= escolherTransformacao <= len(jogador["transformacoes"]):
                 transformacaoEscolhida = jogador["transformacoes"][escolherTransformacao - 1]
 
-                if transformacao(jogador, transformacaoEscolhida) is False:
-                    print("Você não tem energia suficiente para ativar a transformação!")
+                resultado = transformacao(jogador, transformacaoEscolhida)
+
+                if resultado == "ja_ativa":
+                    print("Está transformação já está ativa!")
                     exibirOpcoes()
                     continue
+
+                elif resultado == "energia_insuficiente":
+                    print("Você não tem energia suficiente para transformação!")
+                    exibirOpcoes()
+                    continue
+
+                elif resultado == "regressao":
+                    print("Você não pode regredir a transformação!")
+                    exibirOpcoes()
+                    continue
+
 
             elif escolherTransformacao == 0:
                 exibirOpcoes()
@@ -144,8 +157,10 @@ def executarTurnoIA(adversario, jogador):
         transformacaoEscolhida = escolherTransformacaoIA(adversario)
 
         if transformacaoEscolhida is not None:
-            transformacao(adversario, transformacaoEscolhida)
-            return
+            resultado = transformacao(adversario, transformacaoEscolhida)
+
+            if resultado == "sucesso":
+                return
 
         # Permite a IA escolher um golpe
         golpeEscolhidoIA = escolherGolpeIA(adversario, jogador, calcularDano, verificarCargas)
@@ -195,17 +210,17 @@ def determinarPrimeiro(jogador, adversario):
 # Função para transformações
 def transformacao(personagem, transformacao):
     if transformacao["ativo"]:
-        return False
-
-    if personagem["energiaTransformacoesAtual"] < personagem["energiaTransformacoesMaxima"]:
-        return False
+        return "ja_ativa"
 
     for forma in personagem["transformacoes"]:
         if forma["ativo"]:
             if transformacao["nivel"] <= forma["nivel"]:
-                return False
+                return "regressao"
 
             forma["ativo"] = False
+
+    if personagem["energiaTransformacoesAtual"] < personagem["energiaTransformacoesMaxima"]:
+        return "energia_insuficiente"
 
     transformacao["ativo"] = True
 
@@ -215,7 +230,7 @@ def transformacao(personagem, transformacao):
 
     personagem["energiaTransformacoesAtual"] = 0
 
-    return True
+    return "sucesso"
 
 ########################
 
