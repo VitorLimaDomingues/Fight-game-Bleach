@@ -81,6 +81,10 @@ def executarTurnoJogador(jogador, adversario):
                 danoEfetivo = calcularDano(jogador, adversario, golpeEscolhido)
                 adversario["vidaAtual"] = max(0, adversario["vidaAtual"] - danoEfetivo)
 
+                # Incrementa a energia da barra de transformação
+                acumularEnergiaTransformacao(jogador, danoEfetivo) # jogador ganha energia por desferir dano
+                acumularEnergiaTransformacao(adversario, danoEfetivo // 2) # adversário ganha energia por receber dano
+
                 print(f"{jogador["nome"]} utilizou: {golpeEscolhido["nome"]}\n")
 
             elif escolhaGolpe == 0:
@@ -100,7 +104,7 @@ def executarTurnoJogador(jogador, adversario):
                 transformacaoEscolhida = jogador["transformacoes"][escolherTransformacao - 1]
 
                 if transformacao(jogador, transformacaoEscolhida) is False:
-                    print("Está transformação já está ativa!")
+                    print("Você não tem energia suficiente para ativar a transformação!")
                     exibirOpcoes()
                     continue
 
@@ -155,6 +159,9 @@ def executarTurnoIA(adversario, jogador):
         danoEfetivoIA = calcularDano(adversario, jogador, golpeEscolhidoIA)
         jogador["vidaAtual"] = max(0, jogador["vidaAtual"] - danoEfetivoIA)
 
+        acumularEnergiaTransformacao(adversario, danoEfetivoIA) # adversário ganha energia por desferir dano
+        acumularEnergiaTransformacao(jogador, danoEfetivoIA // 2) # jogador ganha energia por receber dano
+
         print(f"{adversario["nome"]} utilizou {golpeEscolhidoIA["nome"]}!\n")
 
         # Condição pra verificar se o adversário já venceu
@@ -190,8 +197,14 @@ def transformacao(personagem, transformacao):
     if transformacao["ativo"]:
         return False
 
+    if personagem["energiaTransformacoesAtual"] < personagem["energiaTransformacoesMaxima"]:
+        return False
+
     for forma in personagem["transformacoes"]:
-        if forma["ativo"] is True:
+        if forma["ativo"]:
+            if transformacao["nivel"] <= forma["nivel"]:
+                return False
+
             forma["ativo"] = False
 
     transformacao["ativo"] = True
@@ -200,8 +213,24 @@ def transformacao(personagem, transformacao):
     personagem["defesa"] += transformacao["defesaBonus"]
     personagem["velocidade"] += transformacao["velocidadeBonus"]
 
+    personagem["energiaTransformacoesAtual"] = 0
+
     return True
 
+########################
+
+# Função para verificar se o personagem pode transformar
+def verificarTransformacao(personagem):
+    return personagem["energiaTransformacoesAtual"] >= personagem["energiaTransformacoesMaxima"]
+
+########################
+
+# Função para acumular energia da barra de transformação
+def acumularEnergiaTransformacao(personagem, quantidade):
+    personagem["energiaTransformacoesAtual"] = min(
+        personagem["energiaTransformacoesMaxima"], 
+        personagem["energiaTransformacoesAtual"] + quantidade
+    )
 
 ########################
 

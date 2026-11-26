@@ -22,9 +22,18 @@ def escolherGolpeIA(adversario, jogador, calcularDano, verificarCargas):
 
     return None
 
+# Função para escolher transformação da IA
 def escolherTransformacaoIA(adversario):
-    # Verifica se a vida atual da IA é menor ou igual a 70 da vida máxima.
-    if adversario["vidaAtual"] <= adversario["vidaMaxima"] * 0.7:
-        for transformacao in adversario["transformacoes"]:
-            if adversario["transformacoes"][0]["ativo"]:
-                return adversario["transformacoes"][1]
+    # Verifica se a barra de energia está no máximo para transformar.
+    if adversario["energiaTransformacoesAtual"] >= adversario["energiaTransformacoesMaxima"]:
+        for forma in adversario["transformacoes"]:
+            if forma["ativo"]:
+                nivelAtual = forma["nivel"]
+                break
+
+        # Procura próxima transformação
+        for forma in adversario["transformacoes"]:
+            if forma["nivel"] == nivelAtual + 1:
+                return forma
+
+    return None

@@ -3,11 +3,13 @@ from interface import informacaoDosPersonagens
 import os
 
 # Função para criação dos personagens
-def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, golpes, transformacao):
+def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, golpes, transformacao, energiaTransformacaoAtual, energiaTransformacaoMaxima):
     personagem = {
         "nome": nome,
         "vidaAtual": vidaAtual,
         "vidaMaxima": vidaMaxima,
+        "energiaTransformacoesAtual": energiaTransformacaoAtual,
+        "energiaTransformacoesMaxima": energiaTransformacaoMaxima,
         "ataque": ataque,
         "defesa": defesa,
         "velocidade": velocidade,
@@ -20,31 +22,45 @@ def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, go
 ########################
 
 # Golpes e Transformações
+
+# Ichigo Kurosaki
 ichigoHabilidades = [
     {"nome": "Estocada", "dano": 12},
     {"nome": "Getsuga Tenshou", "dano": 25, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
 ]
 
 ichigoTransformacoes = [
-    {"tipo": "Shikai", "ativo": True},
-    {"tipo": "Bankai", "ativo": False ,"ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12}
+    {"tipo": "Shikai", "ativo": True, "nivel": 0},
+    {"tipo": "Bankai", "ativo": False ,"ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12, "nivel": 1}
 ]
-    
+
+# Ulquiorra Ciffer
 ulquiorraHabilidades = [
     {"nome": "Estocada", "dano": 10},
     {"nome": "Cero", "dano": 20, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
 ]
 
 ulquiorraTransformacoes = [
-    {"tipo": "Base", "ativo": True},
-    {"tipo": "Resurrección", "ativo": False, "ataqueBonus": 5, "defesaBonus": 5, "velocidadeBonus": 5}
+    {"tipo": "Base", "ativo": True, "nivel": 0},
+    {"tipo": "Resurrección", "ativo": False, "ataqueBonus": 5, "defesaBonus": 5, "velocidadeBonus": 5, "nivel": 1}
 ]
 
 ########################
 
 # Criando os personagens através da função criarPersonagem
-ichigo = criarPersonagem("Ichigo Kurosaki", 100, 100, 5, 8, 12, ichigoHabilidades, ichigoTransformacoes)
-ulquiorra = criarPersonagem("Ulquiorra Ciffer", 100, 100 , 7, 10, 15, ulquiorraHabilidades, ulquiorraTransformacoes)
+ichigo = criarPersonagem(nome="Ichigo Kurosaki", 
+                        vidaAtual=100, vidaMaxima=100, 
+                        energiaTransformacaoAtual=0, energiaTransformacaoMaxima=100,
+                        ataque=5, defesa=8, velocidade=12, 
+                        golpes=ichigoHabilidades, transformacao=ichigoTransformacoes
+                        )
+
+ulquiorra = criarPersonagem(nome="Ulquiorra Ciffer", 
+                        vidaAtual=100, vidaMaxima=100, 
+                        energiaTransformacaoAtual=0, energiaTransformacaoMaxima=100, 
+                        ataque=7, defesa=10, velocidade=15, 
+                        golpes=ulquiorraHabilidades, transformacao=ulquiorraTransformacoes
+                        )
 
 # Função para escolha de personagem
 def escolherPersonagem(personagens):

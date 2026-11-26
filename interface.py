@@ -40,15 +40,43 @@ def informacaoDaVidaDosPersonagens(personagem):
 
     print(cor + barra + RESET + f" HP: {personagem["vidaAtual"]}")
 
+#######################
+
+# Função para exibir a barra de transformação dos personagens
+def informacaoDaTransformacaoDosPersonagens(personagem):
+    ROXO = "\033[95m"
+    RESET = "\033[0m"
+
+    tamanhoDaBarra = 20
+    proporcao = min(1, personagem["energiaTransformacoesAtual"] / personagem["energiaTransformacoesMaxima"])
+
+    blocosPreenchidos = int(proporcao * tamanhoDaBarra)
+    blocosVazios = tamanhoDaBarra - blocosPreenchidos
+
+    barraPrenchida = "█" * blocosPreenchidos
+    barraVazia = "░" * blocosVazios
+
+    barra = barraPrenchida + barraVazia
+
+    if proporcao >= 1:
+        print(f"{ROXO}{barra}{RESET}" + f"Transformação: {personagem["energiaTransformacoesAtual"]}")
+    else:
+        print(f"{barra} Transformação: {personagem["energiaTransformacoesAtual"]}")
+
+
 ########################
 
-# Função para exibir o HP dos personagens
+# Função para exibir o HP e a Transformacao dos personagens
 def exibirLifePoints(jogador, adversario):
     print(f"{jogador["nome"]} | {exibirFormaAtual(jogador)}")
     informacaoDaVidaDosPersonagens(jogador)
     print("\n")
+    informacaoDaTransformacaoDosPersonagens(jogador)
+    print("\n")
     print(f"{adversario["nome"]} | {exibirFormaAtual(adversario)}")
     informacaoDaVidaDosPersonagens(adversario)
+    print("\n")
+    informacaoDaTransformacaoDosPersonagens(adversario)
     print("\n")
 
 ########################
