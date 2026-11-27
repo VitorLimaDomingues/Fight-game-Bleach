@@ -66,8 +66,13 @@ def executarTurnoJogador(jogador, adversario):
         if escolherOpcao == 1:
             exibirHabilidades(jogador)
 
-            # escolha de habilidades do usuário
-            escolhaGolpe = int(input("Escolha o golpe que deseja utilizar: "))
+            # Estrutura try para tratar entradas inválidas do jogador
+            try:
+                escolhaGolpe = int(input("Escolha o golpe que deseja utilizar: "))
+            except ValueError:
+                print("Digite apenas números!")
+                exibirOpcoes()
+                continue
 
             # Estrutura de condição para verificar se o golpe escolhido é válido
             if 1 <= escolhaGolpe <= len(jogador["golpes"]):
@@ -96,13 +101,22 @@ def executarTurnoJogador(jogador, adversario):
                 exibirOpcoes()
                 continue
 
+            else:
+                print("Digite o número correspondente ao menu!") # Caso o jogador digite um número maior ou menor que apresentado no menu
+                exibirOpcoes()
+                continue
 
         # Se a escolha for igual a 2, mostra as transformações do personagem
         elif escolherOpcao == 2:
             exibirTransformacao(jogador)
 
-            # Escolha da transformação
-            escolherTransformacao = int(input("Escolha a transformação que deseja utilizar: "))
+            # Estrutura try para tratar entradas inválidas do jogador
+            try:
+                escolherTransformacao = int(input("Escolha a transformação que deseja utilizar: "))
+            except ValueError:
+                print("Digite apenas números!")
+                exibirOpcoes()
+                continue
 
             # Estrutura de condição para verificar se a transformação é valida.
             if 1 <= escolherTransformacao <= len(jogador["transformacoes"]):
@@ -111,7 +125,7 @@ def executarTurnoJogador(jogador, adversario):
                 resultado = transformacao(jogador, transformacaoEscolhida)
 
                 if resultado == "ja_ativa":
-                    print("Está transformação já está ativa!")
+                    print("Esta transformação já está ativa!")
                     exibirOpcoes()
                     continue
 
@@ -130,15 +144,28 @@ def executarTurnoJogador(jogador, adversario):
                     exibirOpcoes()
                     continue
 
+                elif resultado == "forma_atual_inexistente":
+                    print("Erro interno: Não foi possível encontrar a forma atual do personagem!")
+                    exibirOpcoes()
+                    continue
+
+                elif resultado == "sucesso":
+                    return True
 
             elif escolherTransformacao == 0:
+                exibirOpcoes()
+                continue
+
+            else:
+                print("Digite o número correspondente ao menu!")
                 exibirOpcoes()
                 continue
             
             time.sleep(1)
 
         else:
-            print("Opção inválida!")
+            print("Digite o número correspondente ao menu!")
+            exibirOpcoes()
             continue
 
         return True
@@ -204,19 +231,27 @@ def transformacao(personagem, transformacao):
     if transformacao["ativo"]:
         return "ja_ativa"
 
+    # Encontra a forma atual
+    formaAtual = None
+
     for forma in personagem["transformacoes"]:
         if forma["ativo"]:
-            if transformacao["nivel"] <= forma["nivel"]:
-                return "regressao"
+            formaAtual = forma
+            break
 
-            if transformacao["nivel"] != forma["nivel"] + 1:
-                return "nivel_invalido"
+    if formaAtual is None:
+        return "forma_atual_inexistente"
 
-            forma["ativo"] = False
+    if transformacao["nivel"] <= forma["nivel"]:
+        return "regressao"
+
+    if transformacao["nivel"] != forma["nivel"] + 1:
+        return "nivel_invalido"
 
     if personagem["energiaTransformacoesAtual"] < personagem["energiaTransformacoesMaxima"]:
         return "energia_insuficiente"
 
+    formaAtual["ativo"] = False
     transformacao["ativo"] = True
 
     personagem["ataque"] += transformacao["ataqueBonus"]
