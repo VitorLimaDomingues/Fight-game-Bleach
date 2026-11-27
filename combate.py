@@ -1,6 +1,7 @@
 # Import das funções
 from ia import escolherGolpeIA, escolherTransformacaoIA
-from interface import exibirLifePoints, exibicaoRodadas, exibirVitoria, exibirHabilidades, exibirOpcoes, exibirTransformacao
+from interface import exibirLifePointsAndTransformacao, exibicaoRodadas, exibirVitoria, exibirHabilidades, exibirOpcoes, exibirTransformacao
+from regras import verificarEvolucaoDisponivel
 
 # Import de bibliotecas
 import os
@@ -236,6 +237,11 @@ def verificarTransformacao(personagem):
 
 # Função para acumular energia da barra de transformação
 def acumularEnergiaTransformacao(personagem, quantidade):
+    # Se não existir outra evolução, encerra a função
+    if not verificarEvolucaoDisponivel(personagem):
+        return 
+
+    # Acumula energia sem ultrapassar o limite
     personagem["energiaTransformacoesAtual"] = min(
         personagem["energiaTransformacoesMaxima"], 
         personagem["energiaTransformacoesAtual"] + quantidade
@@ -259,7 +265,7 @@ def lutar(jogador, adversario):
         time.sleep(1)
 
         # Exibe as informações relacionadas a vida de cada um
-        exibirLifePoints(jogador, adversario)
+        exibirLifePointsAndTransformacao(jogador, adversario)
         time.sleep(1.5)
 
         # variável que recebe a função pra determinar quem vai começar primeiro
@@ -279,7 +285,7 @@ def lutar(jogador, adversario):
                 if adversario["vidaAtual"] <= 0:
                     time.sleep(1)
                     # Exibe as informações relacionadas a vida de cada um
-                    exibirLifePoints(jogador, adversario)
+                    exibirLifePointsAndTransformacao(jogador, adversario)
 
                     # Mostra na tela que o player venceu
                     exibirVitoria(jogador)
@@ -299,7 +305,7 @@ def lutar(jogador, adversario):
                 if jogador["vidaAtual"] <= 0:
                     time.sleep(1)
                     # Exibe informações da vida dos personagens
-                    exibirLifePoints(jogador, adversario)
+                    exibirLifePointsAndTransformacao(jogador, adversario)
 
                     # Exibe que o adversário venceu a batalha
                     exibirVitoria(adversario)

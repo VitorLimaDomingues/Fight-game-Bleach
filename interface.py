@@ -1,3 +1,5 @@
+from regras import verificarEvolucaoDisponivel
+
 # Função exibir informação dos personagens
 def informacaoDosPersonagens(personagem):
     print("=" * 35)
@@ -58,15 +60,18 @@ def informacaoDaTransformacaoDosPersonagens(personagem):
 
     barra = barraPrenchida + barraVazia
 
-    if proporcao >= 1:
-        print(f"{ROXO}{barra}{RESET}" + f" Transformação: {personagem["energiaTransformacoesAtual"]}")
+    # Estrutura de condição para mostrar na tela a barra de transformação dos personagens
+    if not verificarEvolucaoDisponivel(personagem):
+        print(f"{ROXO}{'█' * tamanhoDaBarra}{RESET}" + f" Despertar: MAX")
+    elif proporcao >= 1:
+        print(f"{ROXO}{barra}{RESET}" + f" Despertar: {personagem["energiaTransformacoesAtual"]}")
     else:
-        print(f"{barra} Transformação: {personagem["energiaTransformacoesAtual"]}")
+        print(f"{barra} Despertar: {personagem["energiaTransformacoesAtual"]}")
 
 ########################
 
 # Função para exibir o HP e a Transformacao dos personagens
-def exibirLifePoints(jogador, adversario):
+def exibirLifePointsAndTransformacao(jogador, adversario):
     print(f"{jogador["nome"]} | {exibirFormaAtual(jogador)}")
     informacaoDaVidaDosPersonagens(jogador)
     print("\n")
