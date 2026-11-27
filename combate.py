@@ -51,13 +51,17 @@ def executarTurnoJogador(jogador, adversario):
     exibirOpcoes()
 
     while True:
-        # Escolhe a ação
-        escolherOpcao = int(input("Escolha uma opção: "))
+        # Estrutura Try com Except ValuuError para tratamento de alfabetos na escolha da opção.
+        try:
+            # Escolhe a ação
+            escolherOpcao = int(input("Escolha uma opção: "))
+        except ValueError:
+            print("Digite apenas números!")
+            continue
 
         print("\n") # pula linha
 
         # Se a escolha for igual a 1, mostra as habilidades do personagem
-    
         if escolherOpcao == 1:
             exibirHabilidades(jogador)
 
@@ -120,26 +124,21 @@ def executarTurnoJogador(jogador, adversario):
                     exibirOpcoes()
                     continue
 
+                elif resultado == "nivel_invalido":
+                    print("Você não pode pular a transformação!")
+                    exibirOpcoes()
+                    continue
+
 
             elif escolherTransformacao == 0:
                 exibirOpcoes()
                 continue
             
-
             time.sleep(1)
-            # Condição pra verificar se o usuário já venceu
-            if adversario["vidaAtual"] <= 0:
-                # Exibe as informações relacionadas a vida de cada um
-                exibirLifePoints(jogador, adversario)
-
-                # Mostra na tela que o player venceu
-                exibirVitoria(jogador)
-                
-                time.sleep(1)
 
         else:
-            print("Golpe inexistente!")
-            return False
+            print("Opção inválida!")
+            continue
 
         return True
 
@@ -178,14 +177,6 @@ def executarTurnoIA(adversario, jogador):
         acumularEnergiaTransformacao(jogador, danoEfetivoIA // 2) # jogador ganha energia por receber dano
 
         print(f"{adversario["nome"]} utilizou {golpeEscolhidoIA["nome"]}!\n")
-
-        # Condição pra verificar se o adversário já venceu
-        if jogador["vidaAtual"] <= 0:
-            # Exibe informações da vida dos personagens
-            exibirLifePoints(jogador, adversario)
-
-            # Exibe que o adversário venceu a batalha
-            exibirVitoria(adversario)
                     
         time.sleep(1)
 
@@ -216,6 +207,9 @@ def transformacao(personagem, transformacao):
         if forma["ativo"]:
             if transformacao["nivel"] <= forma["nivel"]:
                 return "regressao"
+
+            if transformacao["nivel"] != forma["nivel"] + 1:
+                return "nivel_invalido"
 
             forma["ativo"] = False
 
@@ -274,7 +268,6 @@ def lutar(jogador, adversario):
         try:
             # Se o player for mais rápido que o adversário, ele começa primeiro
             if primeiro == "jogador":
-
                 # Verifica se o golpe escolhido pelo usuário existe e tem cargas
                 resultadoJogador = executarTurnoJogador(jogador, adversario)
 
@@ -282,8 +275,14 @@ def lutar(jogador, adversario):
                 if resultadoJogador is False:
                     continue
 
-                # Verifica se o adversário perdeu a luta
+                # Condição pra verificar se o usuário já venceu
                 if adversario["vidaAtual"] <= 0:
+                    time.sleep(1)
+                    # Exibe as informações relacionadas a vida de cada um
+                    exibirLifePoints(jogador, adversario)
+
+                    # Mostra na tela que o player venceu
+                    exibirVitoria(jogador)
                     break
 
                 # Permite o adversário executar o turno dele
@@ -296,8 +295,14 @@ def lutar(jogador, adversario):
                 # Verifica se o golpe escolhido pela IA existe e tem cargas
                 resultadoIA = executarTurnoIA(adversario, jogador)
 
-                # Verifica se o player perdeu a luta
+                # Condição pra verificar se o adversário já venceu
                 if jogador["vidaAtual"] <= 0:
+                    time.sleep(1)
+                    # Exibe informações da vida dos personagens
+                    exibirLifePoints(jogador, adversario)
+
+                    # Exibe que o adversário venceu a batalha
+                    exibirVitoria(adversario)
                     break
 
                 # Permite que o player execute o turno dele

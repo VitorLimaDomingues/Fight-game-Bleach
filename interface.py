@@ -59,10 +59,9 @@ def informacaoDaTransformacaoDosPersonagens(personagem):
     barra = barraPrenchida + barraVazia
 
     if proporcao >= 1:
-        print(f"{ROXO}{barra}{RESET}" + f"Transformação: {personagem["energiaTransformacoesAtual"]}")
+        print(f"{ROXO}{barra}{RESET}" + f" Transformação: {personagem["energiaTransformacoesAtual"]}")
     else:
         print(f"{barra} Transformação: {personagem["energiaTransformacoesAtual"]}")
-
 
 ########################
 

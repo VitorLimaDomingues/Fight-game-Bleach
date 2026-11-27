@@ -30,8 +30,8 @@ ichigoHabilidades = [
 ]
 
 ichigoTransformacoes = [
-    {"tipo": "Shikai", "ativo": True, "nivel": 0},
-    {"tipo": "Bankai", "ativo": False ,"ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12, "nivel": 1}
+    {"tipo": "Shikai - Zangetsu", "ativo": True, "nivel": 0},
+    {"tipo": "Bankai - Tensa Zangetsu", "ativo": False, "ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12, "nivel": 1}
 ]
 
 # Ulquiorra Ciffer
@@ -42,7 +42,7 @@ ulquiorraHabilidades = [
 
 ulquiorraTransformacoes = [
     {"tipo": "Base", "ativo": True, "nivel": 0},
-    {"tipo": "Resurrección", "ativo": False, "ataqueBonus": 5, "defesaBonus": 5, "velocidadeBonus": 5, "nivel": 1}
+    {"tipo": "Resurrección - Murciélago", "ativo": False, "ataqueBonus": 5, "defesaBonus": 5, "velocidadeBonus": 5, "nivel": 1}
 ]
 
 ########################
