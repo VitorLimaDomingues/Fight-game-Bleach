@@ -1,7 +1,7 @@
 # Import das funções
 from ia import escolherGolpeIA, escolherTransformacaoIA
 from interface import exibirLifePointsAndTransformacao, exibicaoRodadas, exibirVitoria, exibirHabilidades, exibirOpcoes, exibirTransformacao
-from regras import verificarEvolucaoDisponivel
+from regras import verificarEvolucaoDisponivel, obterHabilidadesDisponiveis
 
 # Import de bibliotecas
 import os
@@ -64,6 +64,9 @@ def executarTurnoJogador(jogador, adversario):
 
         # Se a escolha for igual a 1, mostra as habilidades do personagem
         if escolherOpcao == 1:
+            # Estrutura de condição para verificar se o golpe escolhido é válido
+            golpesDisponiveis = obterHabilidadesDisponiveis(jogador)
+
             exibirHabilidades(jogador)
 
             # Estrutura try para tratar entradas inválidas do jogador
@@ -74,13 +77,14 @@ def executarTurnoJogador(jogador, adversario):
                 exibirOpcoes()
                 continue
 
-            # Estrutura de condição para verificar se o golpe escolhido é válido
-            if 1 <= escolhaGolpe <= len(jogador["golpes"]):
-                golpeEscolhido = jogador["golpes"][escolhaGolpe - 1]
+            # Estrutura de condição pra printar na tela as habilidades em ordem númerica
+            if 1 <= escolhaGolpe <= len(golpesDisponiveis):
+                golpeEscolhido = golpesDisponiveis[escolhaGolpe - 1]
 
                 if not verificarCargas(golpeEscolhido):
                     print("Essa habilidade está sem cargas!")
-                    return False
+                    exibirOpcoes()
+                    continue
 
                 if "cargas" in golpeEscolhido:
                     golpeEscolhido["cargas"] -= 1

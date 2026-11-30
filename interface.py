@@ -1,4 +1,4 @@
-from regras import verificarEvolucaoDisponivel
+from regras import verificarEvolucaoDisponivel, obterHabilidadesDisponiveis
 
 # Função exibir informação dos personagens
 def informacaoDosPersonagens(personagem):
@@ -123,9 +123,11 @@ def exibirVitoria(vencedor):
 def exibirHabilidades(jogador):
     largura = 30 # controla a formatação
 
+    golpesDisponiveis = obterHabilidadesDisponiveis(jogador)
+
     print("HABILIDADES")
     print("-" * largura)
-    for indice, golpe in enumerate(jogador["golpes"], start=1):
+    for indice, golpe in enumerate(golpesDisponiveis, start=1):
         if "cargas" in golpe:
             print(f"{indice} - {golpe["nome"]} | Dano: {golpe["dano"]} | Cargas: {golpe["cargas"]}")
         else:
