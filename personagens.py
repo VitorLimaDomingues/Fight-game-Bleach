@@ -32,8 +32,7 @@ ichigoHabilidades = [
 ichigoTransformacoes = [
     {"tipo": "Shikai - Zangetsu", "ativo": True, "nivel": 0},
     {"tipo": "Bankai - Tensa Zangetsu", "ativo": False, "ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12, "nivel": 1, 
-        "modificacoesHabilidades": {"Getsuga Tenshou": {"nome": "Getsuga Tenshou Negro", "dano": 30, "cargasMaximas": 5}}}
-
+        "modificacoesHabilidades": {"Getsuga Tenshou": {"nome": "Getsuga Tenshou Negro", "dano": 30, "cargas": 2, "cargasMaximas": 5}}}
 ]
 
 # Ulquiorra Ciffer

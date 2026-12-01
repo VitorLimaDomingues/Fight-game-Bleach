@@ -262,6 +262,8 @@ def transformacao(personagem, transformacao):
     personagem["defesa"] += transformacao["defesaBonus"]
     personagem["velocidade"] += transformacao["velocidadeBonus"]
 
+    atualizarHabilidadesTransformacao(personagem, transformacao)
+
     personagem["energiaTransformacoesAtual"] = 0
 
     return "sucesso"
@@ -271,6 +273,18 @@ def transformacao(personagem, transformacao):
 # Função para verificar se o personagem pode transformar
 def verificarTransformacao(personagem):
     return personagem["energiaTransformacoesAtual"] >= personagem["energiaTransformacoesMaxima"]
+
+########################
+
+# Função para atualizar a habilidade conforma a transformação
+def atualizarHabilidadesTransformacao(personagem, formaEscolhida):
+    modificacoes = formaEscolhida.get("modificacoesHabilidades", {})
+
+    for nomeHabilidade, atributos in modificacoes.items():
+        for golpe in personagem["golpes"]:
+            if golpe["nome"] == nomeHabilidade:
+                golpe.update(atributos)
+                break
 
 ########################
 
