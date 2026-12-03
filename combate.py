@@ -347,6 +347,15 @@ def lutar(jogador, adversario):
                 # Permite o adversário executar o turno dele
                 executarTurnoIA(adversario, jogador)
 
+                if jogador["vidaAtual"] <= 0:
+                    time.sleep(1)
+                    # Exibe as informações relacionadas a vida de cada um
+                    exibirLifePointsAndTransformacao(adversario, jogador)
+
+                    # Mostra na tela que o adversário venceu
+                    exibirVitoria(adversario)
+                    break
+
             #### Transição de turno ###
 
             # Se o adversário for mais rápido que o player, ele começa primeiro.
@@ -366,6 +375,16 @@ def lutar(jogador, adversario):
 
                 # Permite que o player execute o turno dele
                 executarTurnoJogador(jogador, adversario)
+                
+                # Condição pra verificar se o usuário já venceu
+                if adversario["vidaAtual"] <= 0:
+                    time.sleep(1)
+                    # Exibe as informações relacionadas a vida de cada um
+                    exibirLifePointsAndTransformacao(jogador, adversario)
+                
+                    # Mostra na tela que o player venceu
+                    exibirVitoria(jogador)
+                    break
 
             # Incrementa o valor na variável rodadas
             rodadas += 1

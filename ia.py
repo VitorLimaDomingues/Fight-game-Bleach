@@ -1,11 +1,15 @@
+# Import das bibliotecas
 import random
+
+# Import das funções
+from regras import obterHabilidadesDisponiveis
 
 # Função para escolha de golpes do adversário
 def escolherGolpeIA(adversario, jogador, calcularDano, verificarCargas):
     golpesDisponiveis = []
 
     # Percorre o dicionário de golpes, e caso existe e tenha cargas, envia o valor para a lista golpesDisponiveis
-    for golpe in adversario["golpes"]:
+    for golpe in obterHabilidadesDisponiveis(adversario):
         if verificarCargas(golpe):
             golpesDisponiveis.append(golpe)
 
