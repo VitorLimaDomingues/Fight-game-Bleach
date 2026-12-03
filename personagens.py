@@ -26,19 +26,20 @@ def criarPersonagem(nome, vidaAtual, vidaMaxima , ataque, defesa, velocidade, go
 # Ichigo Kurosaki
 ichigoHabilidades = [
     {"nome": "Estocada", "dano": 12},
-    {"nome": "Getsuga Tenshou", "dano": 25, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
+    {"id": "getsuga", "nome": "Getsuga Tenshou", "dano": 25, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
 ]
 
 ichigoTransformacoes = [
     {"tipo": "Shikai - Zangetsu", "ativo": True, "nivel": 0},
     {"tipo": "Bankai - Tensa Zangetsu", "ativo": False, "ataqueBonus": 10, "defesaBonus": 7, "velocidadeBonus": 12, "nivel": 1, 
-        "modificacoesHabilidades": {"Getsuga Tenshou": {"nome": "Getsuga Tenshou Negro", "dano": 30, "cargas": 2, "cargasMaximas": 5}}}
+        "modificacoesHabilidades": {"getsuga": {"nome": "Getsuga Tenshou Negro", "dano": 30, "cargas": 2, "cargasMaximas": 5}}}
 ]
 
 # Ulquiorra Ciffer
 ulquiorraHabilidades = [
     {"nome": "Estocada", "dano": 10},
-    {"nome": "Cero", "dano": 20, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2}
+    {"id": "cero", "nome": "Cero", "dano": 20, "cargas": 3, "cargasMaximas": 3, "turnosSemUso": 0, "tempoRecarga": 2},
+    {"id": "cero_oscuras", "nome": "Cero Oscuras", "dano": 30, "cargas": 1, "cargasMaximas": 2, "turnosSemUso": 0, "tempoRecarga": 3, "nivelNecessario": 1}
 ]
 
 ulquiorraTransformacoes = [

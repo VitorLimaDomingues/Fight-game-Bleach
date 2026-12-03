@@ -280,9 +280,9 @@ def verificarTransformacao(personagem):
 def atualizarHabilidadesTransformacao(personagem, formaEscolhida):
     modificacoes = formaEscolhida.get("modificacoesHabilidades", {})
 
-    for nomeHabilidade, atributos in modificacoes.items():
+    for idHabilidade, atributos in modificacoes.items():
         for golpe in personagem["golpes"]:
-            if golpe["nome"] == nomeHabilidade:
+            if golpe.get("id") == idHabilidade:
                 golpe.update(atributos)
                 break
 
